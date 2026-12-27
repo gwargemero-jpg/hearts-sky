@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1b1035 0%, #0d0821 55%, #060412 100%);
+      background: radial-gradient(circle at 50% 15%, #241347 0%, #0d0821 58%, #050311 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -26,7 +26,7 @@
         radial-gradient(2px 2px at 200px 60px, #ffffffcc, transparent),
         radial-gradient(1px 1px at 300px 180px, #ffe6a3aa, transparent);
       background-size: 320px 220px;
-      opacity: 0.7;
+      opacity: 0.75;
     }
     .card {
       position: relative;
@@ -69,33 +69,39 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform .15s ease, opacity .15s ease;
     }
-    button.main-btn:active { transform: scale(0.98); }
     .error { color: #ff9cb5; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    /* شاشة القلوب */
-    #skyScreen { display: none; position: relative; z-index: 2; width: 100%; max-width: 680px; text-align: center; }
+    /* شاشة القلوب الحرة بدون مربع */
+    #skyScreen {
+      display: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
     .sky-title { font-size: 22px; margin-bottom: 6px; color: #ffe6ef; }
-    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 24px; }
+    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 16px; }
 
-    .hearts-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px 14px;
-      margin-bottom: 26px;
-      justify-items: center;
+    .hearts-cluster {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      margin: 0 auto 14px;
     }
     @media (max-width: 480px) {
-      .hearts-grid { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; }
+      .hearts-cluster { height: 330px; }
     }
 
     .heart-btn {
-      position: relative;
-      width: 92px;
-      height: 84px;
-      background: transparent;
-      border: none;
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+      width: 78px;
+      height: 72px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
       padding: 0;
       cursor: pointer;
       display: flex;
@@ -103,65 +109,62 @@
       justify-content: center;
       outline: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform .25s ease;
+      transition: transform .25s ease, filter .25s ease;
     }
-    .heart-btn:hover { transform: scale(1.06); }
-    .heart-btn:active { transform: scale(0.95); }
-
+    .heart-btn:hover {
+      transform: translate(-50%, -50%) rotate(0deg) scale(calc(var(--sc, 1) * 1.12));
+    }
     .heart-btn svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-      transition: filter .3s ease, transform .3s ease;
+      filter: drop-shadow(0 0 10px rgba(255, 120, 165, 0.35));
+      transition: filter .3s ease;
     }
     .heart-btn svg path {
       fill: rgba(255, 255, 255, 0.14);
-      stroke: rgba(255, 175, 205, 0.55);
+      stroke: rgba(255, 185, 212, 0.7);
       stroke-width: 2.2;
       transition: fill .3s ease, stroke .3s ease;
     }
     .heart-btn.active svg {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 18px rgba(255, 64, 129, 0.85));
+      filter: drop-shadow(0 0 20px rgba(255, 51, 102, 0.95));
     }
     .heart-btn.active svg path {
       fill: url(#heartGrad);
-      stroke: #ffd6e6;
-      stroke-width: 1.6;
+      stroke: #ffe5ef;
+      stroke-width: 1.5;
     }
     .heart-btn .num {
       position: relative;
       z-index: 2;
-      margin-top: -6px;
-      font-size: 16px;
+      margin-top: -5px;
+      font-size: 15px;
       font-weight: 700;
-      color: #f3e8ff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.65);
       pointer-events: none;
     }
 
     .message-box {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 22px;
-      padding: 22px 18px;
-      min-height: 110px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 18px 10px 6px;
+      min-height: 105px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
-      line-height: 1.8;
-      color: #fff;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      line-height: 1.85;
+      color: #fff5f8;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
     }
   </style>
 </head>
 <body>
   <div class="stars"></div>
 
-  <!-- شاشة الباسورد -->
   <div class="card" id="loginScreen">
     <div class="moon">🌙</div>
     <h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
@@ -170,7 +173,6 @@
     <div class="error" id="errorMsg"></div>
   </div>
 
-  <!-- شاشة القلوب -->
   <div id="skyScreen">
     <h2 class="sky-title">12 قلب… كل قلب جواه رسالة ليكي يا ميرو ❤️</h2>
     <p class="sky-sub">اضغطي على كل قلب عشان ينور ويظهر كلامه (<span id="counter">0</span>/12)</p>
@@ -178,13 +180,13 @@
     <svg width="0" height="0" style="position:absolute">
       <defs>
         <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff7aa2" />
+          <stop offset="0%" stop-color="#ff85ad" />
           <stop offset="100%" stop-color="#ff1e56" />
         </linearGradient>
       </defs>
     </svg>
 
-    <div class="hearts-grid" id="heartsGrid"></div>
+    <div class="hearts-cluster" id="heartsCluster"></div>
 
     <div class="message-box" id="messageBox">
       اضغطي على أول قلب يا حبيبتي عشان تبدأي 🌙❤️
@@ -209,6 +211,22 @@
       "وفي آخر كلامي، عايز أقولك إن السنة ممكن تتغير، والأرقام ممكن تتبدل، والأيام ممكن تاخدنا في طرق مختلفة، لكن أمنيتي تفضل واحدة: إن آخر السنة نكون مع بعض، وأول السنة نكون مع بعض، وكل العمر نكون لبعض والسنه دي نكون في بيتنا يا مرتي 😘😘"
     ];
 
+    // توزيع متناثر على شكل قلب كبير في السماء (x%, y%, rotation, scale)
+    const layout = [
+      { x: 50, y: 24, rot: 0,   sc: 0.96 },
+      { x: 31, y: 15, rot: -10, sc: 0.92 },
+      { x: 69, y: 15, rot: 10,  sc: 0.92 },
+      { x: 16, y: 31, rot: -14, sc: 0.88 },
+      { x: 84, y: 31, rot: 14,  sc: 0.88 },
+      { x: 39, y: 39, rot: -6,  sc: 0.95 },
+      { x: 61, y: 39, rot: 6,   sc: 0.95 },
+      { x: 24, y: 56, rot: -9,  sc: 0.92 },
+      { x: 76, y: 56, rot: 9,   sc: 0.92 },
+      { x: 36, y: 74, rot: -6,  sc: 0.96 },
+      { x: 64, y: 74, rot: 6,   sc: 0.96 },
+      { x: 50, y: 90, rot: 0,   sc: 1.06 }
+    ];
+
     function checkPassword() {
       const val = document.getElementById("passwordInput").value.trim();
       if (val === PASSWORD) {
@@ -223,14 +241,19 @@
       if (e.key === "Enter") checkPassword();
     });
 
-    const grid = document.getElementById("heartsGrid");
+    const cluster = document.getElementById("heartsCluster");
     const messageBox = document.getElementById("messageBox");
     const counterEl = document.getElementById("counter");
     const opened = new Set();
 
     messages.forEach((msg, index) => {
+      const spot = layout[index];
       const btn = document.createElement("button");
       btn.className = "heart-btn";
+      btn.style.left = spot.x + "%";
+      btn.style.top = spot.y + "%";
+      btn.style.setProperty("--rot", spot.rot + "deg");
+      btn.style.setProperty("--sc", spot.sc);
       btn.setAttribute("aria-label", `قلب رقم ${index + 1}`);
       btn.innerHTML = `
         <svg viewBox="0 0 100 92" style="position:absolute;inset:0;">
@@ -244,7 +267,7 @@
         counterEl.textContent = opened.size;
         messageBox.textContent = msg;
       };
-      grid.appendChild(btn);
+      cluster.appendChild(btn);
     });
   </script>
 </body>
