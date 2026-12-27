@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سما قلوبنا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0f0b24 0%, #241347 55%, #4a1e5c 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 28px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 14px; line-height: 1.5; }
+    .moon { font-size: 3.4rem; margin: 12px 0 20px; }
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1.1rem;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #ff4d79;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .error { color: #ff9eb5; margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+
+    .sky-screen { display: none; }
+    .counter { opacity: 0.9; margin: 6px 0 14px; font-size: 1rem; }
+
+    .heart-stage {
+      position: relative;
+      width: 310px;
+      height: 270px;
+      margin: 0 auto 16px;
+    }
+    svg.lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .heart-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      filter: grayscale(1) brightness(0.65);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .heart-btn.lit {
+      filter: none;
+      transform: translate(-50%, -50%) scale(1.18);
+      text-shadow: 0 0 16px rgba(255, 77, 121, 0.95);
+    }
+
+    .message-box {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      padding: 10px;
+      color: #ffe8ef;
+    }
+    .finale {
+      display: none;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .finale-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: #ff85a2; }
+    .choices { display: flex; gap: 10px; margin-top: 12px; }
+    .choices button { flex: 1; background: #ff7597; }
+    .final-wish { margin-top: 14px; font-size: 1.25rem; font-weight: 700; color: #ffd6e0; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- شاشة الباسورد -->
+    <div id="lockScreen">
+      <h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
+      <div class="moon">🌙</div>
+      <input id="passInput" type="password" inputmode="numeric" placeholder="الباسورد" />
+      <button onclick="unlock()">افتح السما</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+
+    <!-- شاشة القلوب -->
+    <div id="skyScreen" class="sky-screen">
+      <h1>نوّر قلوبنا</h1>
+      <div class="counter" id="counter">0 من 10</div>
+
+      <div class="heart-stage" id="heartStage">
+        <svg class="lines" viewBox="0 0 310 270">
+          <polyline id="heartOutline" fill="rgba(255, 77, 121, 0.14)" stroke="#ff7597" stroke-width="2.5" stroke-linejoin="round" points="" />
+        </svg>
+      </div>
+
+      <div class="message-box" id="messageBox">دوس على أي قلب</div>
+
+      <div class="finale" id="finaleBox">
+        <div class="finale-title">من بين كل القلوب، اخترتك إنت ❤️</div>
+        <div>سنة 2027 لينا سوا؟</div>
+        <div class="choices">
+          <button onclick="confirmYear()">أكيد</button>
+          <button onclick="confirmYear()">طبعًا</button>
+        </div>
+        <div class="final-wish" id="finalWish">كل سنة وإحنا سوا ❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSCODE = "2027"; // غيّر الباسورد من هنا
+
+    const heartsData = [
+      { x: 155, y: 82,  msg: "أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقى يومي كله" },
+      { x: 205, y: 48,  msg: "ضحكتك بتصلّح أي يوم وحش" },
+      { x: 258, y: 66,  msg: "بحب إنك فاكر تفاصيلِي الصغيرة" },
+      { x: 282, y: 120, msg: "حتى سكوتنا سوا حلو" },
+      { x: 250, y: 175, msg: "إنت أول حد عايز أحكيله" },
+      { x: 202, y: 215, msg: "معاك بحس إني في بيتي" },
+      { x: 155, y: 246, msg: "خناقاتنا بتخلص، وإحنا لأ" },
+      { x: 108, y: 215, msg: "لسه بفرح لما اسمك يظهر على موبايلي" },
+      { x: 60,  y: 175, msg: "عايز أعمل معاك ذكريات أكتر" },
+      { x: 28,  y: 120, msg: "ولو الزمن رجع، هختارك تاني" }
+    ];
+
+    const outlinePoints = [
+      ...heartsData.map(h => `${h.x},${h.y}`),
+      "52,66",
+      "105,48",
+      "155,82"
+    ];
+
+    const litSet = new Set();
+
+    function unlock() {
+      const val = document.getElementById("passInput").value.trim();
+      const err = document.getElementById("errorMsg");
+      if (val === PASSCODE) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("skyScreen").style.display = "block";
+        renderHearts();
+      } else {
+        err.textContent = "الباسورد غلط، جرّب تاني";
+      }
+    }
+
+    function renderHearts() {
+      const stage = document.getElementById("heartStage");
+      heartsData.forEach((h, i) => {
+        const btn = document.createElement("button");
+        btn.className = "heart-btn";
+        btn.textContent = "❤️";
+        btn.style.left = h.x + "px";
+        btn.style.top = h.y + "px";
+        btn.onclick = () => toggleHeart(i, btn);
+        stage.appendChild(btn);
+      });
+    }
+
+    function toggleHeart(index, btn) {
+      btn.classList.add("lit");
+      litSet.add(index);
+      document.getElementById("counter").textContent = `${litSet.size} من ${heartsData.length}`;
+      document.getElementById("messageBox").textContent = heartsData[index].msg;
+
+      if (litSet.size === heartsData.length) {
+        document.getElementById("heartOutline").setAttribute("points", outlinePoints.join(" "));
+        document.getElementById("finaleBox").style.display = "block";
+      }
+    }
+
+    function confirmYear() {
+      document.getElementById("finalWish").style.display = "block";
+    }
+  </script>
+</body>
+</html>
