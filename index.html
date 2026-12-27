@@ -41,11 +41,7 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
-    .moon {
-      font-size: 54px;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.65));
-    }
+    .moon { font-size: 54px; margin-bottom: 12px; filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.65)); }
     h1 { font-size: 22px; line-height: 1.5; margin-bottom: 18px; font-weight: 600; }
     input {
       width: 100%;
@@ -72,33 +68,21 @@
     }
     .error { color: #ff9cb5; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    /* شاشة القلوب الحرة بدون مربع */
-    #skyScreen {
-      display: none;
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 560px;
-      text-align: center;
-    }
+    #skyScreen { display: none; position: relative; z-index: 2; width: 100%; max-width: 520px; text-align: center; }
     .sky-title { font-size: 22px; margin-bottom: 6px; color: #ffe6ef; }
-    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 16px; }
+    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 14px; }
 
     .hearts-cluster {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 310px;
       margin: 0 auto 14px;
     }
-    @media (max-width: 480px) {
-      .hearts-cluster { height: 330px; }
-    }
-
     .heart-btn {
       position: absolute;
-      transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
-      width: 78px;
-      height: 72px;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 50px;
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
@@ -109,56 +93,46 @@
       justify-content: center;
       outline: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform .25s ease, filter .25s ease;
+      transition: transform .22s ease;
     }
-    .heart-btn:hover {
-      transform: translate(-50%, -50%) rotate(0deg) scale(calc(var(--sc, 1) * 1.12));
-    }
+    .heart-btn:hover { transform: translate(-50%, -50%) scale(1.12); }
     .heart-btn svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 0 10px rgba(255, 120, 165, 0.35));
-      transition: filter .3s ease;
+      filter: drop-shadow(0 0 10px rgba(255, 110, 160, 0.45));
+      transition: filter .25s ease;
     }
     .heart-btn svg path {
-      fill: rgba(255, 255, 255, 0.14);
-      stroke: rgba(255, 185, 212, 0.7);
-      stroke-width: 2.2;
-      transition: fill .3s ease, stroke .3s ease;
+      fill: rgba(255, 140, 175, 0.42);
+      stroke: rgba(255, 210, 226, 0.85);
+      stroke-width: 2;
+      transition: fill .25s ease, stroke .25s ease;
     }
-    .heart-btn.active svg {
-      filter: drop-shadow(0 0 20px rgba(255, 51, 102, 0.95));
-    }
-    .heart-btn.active svg path {
-      fill: url(#heartGrad);
-      stroke: #ffe5ef;
-      stroke-width: 1.5;
-    }
+    .heart-btn.active svg { filter: drop-shadow(0 0 18px rgba(255, 51, 102, 0.95)); }
+    .heart-btn.active svg path { fill: url(#heartGrad); stroke: #fff; stroke-width: 1.5; }
     .heart-btn .num {
       position: relative;
       z-index: 2;
-      margin-top: -5px;
-      font-size: 15px;
+      margin-top: -4px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.65);
       pointer-events: none;
     }
-
     .message-box {
-      background: transparent;
-      border: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 18px 10px 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 18px 16px;
       min-height: 105px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.85;
       color: #fff5f8;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
     }
   </style>
 </head>
@@ -187,15 +161,11 @@
     </svg>
 
     <div class="hearts-cluster" id="heartsCluster"></div>
-
-    <div class="message-box" id="messageBox">
-      اضغطي على أول قلب يا حبيبتي عشان تبدأي 🌙❤️
-    </div>
+    <div class="message-box" id="messageBox">اضغطي على أول قلب يا حبيبتي عشان تبدأي 🌙❤️</div>
   </div>
 
   <script>
     const PASSWORD = "2027";
-
     const messages = [
       "مع بداية سنة جديدة، عايزك تعرفي إن أجمل حاجة حصلت في عمري مش سنة عدّت ولا سنة جاية، أجمل حاجة هي إنك بقيتي جزء من حياتي.",
       "لو كان ليا أمنية واحدة أبدأ بيها السنة الجديدة، فهي إن كل السنين الجاية تكون إنتِ فيها، بنفس قربك ونفس حبك ونفس تفاصيلك الجميلة.",
@@ -208,24 +178,29 @@
       "يا ميرو ، إنتِ مش مجرد أجمل حاجة حصلت في سنة من السنين، إنتِ الأمنية اللي بتمنى تفضل معايا في كل السنين.",
       "نفسي السنة دي تكون آخر سنة نحتفل فيها وإحنا بنتمنى القرب، وتكون بداية سنين نحتفل فيها وإحنا تحت سقف بيت واحد.",
       "لو سألتيني إيه أكتر حاجة نفسي أحافظ عليها في السنة الجديدة، هقولك من غير تفكير: قلبك، ضحكتك، ووجودك في حياتي.",
-      "وفي آخر كلامي، عايز أقولك إن السنة ممكن تتغير، والأرقام ممكن تتبدل، والأيام ممكن تاخدنا في طرق مختلفة، لكن أمنيتي تفضل واحدة: إن آخر السنة نكون مع بعض، وأول السنة نكون مع بعض، وكل العمر نكون لبعض والسنه دي نكون في بيتنا يا مرتي 😘😘"
+      "وفي آخر كلامي، عايز أقولك إن السنة ممكن تتغير، والأرقام ممكن تتبدل، والأيام ممكن تاخدنا في طرق مختلفة، لكن أمنيتي تفضل واحدة: إن آخر السنة نكون مع بعض، وأول السنة نكون مع بعض، وكل العمر نكون لبعض والسنه دي نكون في بيتنا يا حبي 😘😘"
     ];
 
-    // توزيع متناثر على شكل قلب كبير في السماء (x%, y%, rotation, scale)
+    // إحداثيات قلب متماسك (1 إلى 12 بدون تكرار)
     const layout = [
-      { x: 50, y: 24, rot: 0,   sc: 0.96 },
-      { x: 31, y: 15, rot: -10, sc: 0.92 },
-      { x: 69, y: 15, rot: 10,  sc: 0.92 },
-      { x: 16, y: 31, rot: -14, sc: 0.88 },
-      { x: 84, y: 31, rot: 14,  sc: 0.88 },
-      { x: 39, y: 39, rot: -6,  sc: 0.95 },
-      { x: 61, y: 39, rot: 6,   sc: 0.95 },
-      { x: 24, y: 56, rot: -9,  sc: 0.92 },
-      { x: 76, y: 56, rot: 9,   sc: 0.92 },
-      { x: 36, y: 74, rot: -6,  sc: 0.96 },
-      { x: 64, y: 74, rot: 6,   sc: 0.96 },
-      { x: 50, y: 90, rot: 0,   sc: 1.06 }
+      { x: 22, y: 38 }, // 1
+      { x: 31, y: 21 }, // 2
+      { x: 42, y: 29 }, // 3
+      { x: 58, y: 29 }, // 4
+      { x: 69, y: 21 }, // 5
+      { x: 78, y: 38 }, // 6
+      { x: 26, y: 56 }, // 7
+      { x: 74, y: 56 }, // 8
+      { x: 34, y: 72 }, // 9
+      { x: 66, y: 72 }, // 10
+      { x: 43, y: 84 }, // 11
+      { x: 57, y: 84 }  // 12 (أو خلي 12 في القاع ووزعهم حسب ذوقك)
     ];
+    // تعديل بسيط ليكون 12 في أسفل القمة بالضبط
+    layout[10] = { x: 41, y: 83 };
+    layout[11] = { x: 50, y: 94 };
+    layout[9]  = { x: 66, y: 73 };
+    layout[8]  = { x: 34, y: 73 };
 
     function checkPassword() {
       const val = document.getElementById("passwordInput").value.trim();
@@ -236,10 +211,7 @@
         document.getElementById("errorMsg").textContent = "الباسورد غلط يا قمر، جربي تاني ❤️";
       }
     }
-
-    document.getElementById("passwordInput").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") checkPassword();
-    });
+    document.getElementById("passwordInput").addEventListener("keypress", e => { if (e.key === "Enter") checkPassword(); });
 
     const cluster = document.getElementById("heartsCluster");
     const messageBox = document.getElementById("messageBox");
@@ -252,8 +224,6 @@
       btn.className = "heart-btn";
       btn.style.left = spot.x + "%";
       btn.style.top = spot.y + "%";
-      btn.style.setProperty("--rot", spot.rot + "deg");
-      btn.style.setProperty("--sc", spot.sc);
       btn.setAttribute("aria-label", `قلب رقم ${index + 1}`);
       btn.innerHTML = `
         <svg viewBox="0 0 100 92" style="position:absolute;inset:0;">
