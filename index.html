@@ -3,215 +3,209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سما قلوبنا</title>
+  <title>سما معمولة لينا</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #0f0b24 0%, #241347 55%, #4a1e5c 100%);
+      background: radial-gradient(circle at top, #1b1035 0%, #0d0821 55%, #060412 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow-x: hidden;
       padding: 20px;
-      text-align: center;
+    }
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffffaa, transparent),
+        radial-gradient(1.5px 1.5px at 80px 120px, #ffd6e7aa, transparent),
+        radial-gradient(2px 2px at 200px 60px, #ffffffcc, transparent),
+        radial-gradient(1px 1px at 300px 180px, #ffe6a3aa, transparent);
+      background-size: 320px 220px;
+      opacity: 0.7;
     }
     .card {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 420px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px;
-      padding: 28px 20px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
-    h1 { font-size: 1.5rem; margin-bottom: 14px; line-height: 1.5; }
-    .moon { font-size: 3.4rem; margin: 12px 0 20px; }
+    .moon {
+      font-size: 54px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.65));
+    }
+    h1 { font-size: 22px; line-height: 1.5; margin-bottom: 18px; font-weight: 600; }
     input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 14px;
-      border: none;
-      font-size: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.92);
+      color: #222;
+      font-size: 16px;
       text-align: center;
-      margin-bottom: 14px;
       outline: none;
+      margin-bottom: 14px;
     }
-    button {
+    button.main-btn {
       width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
+      padding: 12px 16px;
       border: none;
-      background: #ff4d79;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff5f8d, #ff3366);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform .15s ease, opacity .15s ease;
     }
-    button:hover { transform: translateY(-1px); }
-    .error { color: #ff9eb5; margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+    button.main-btn:active { transform: scale(0.98); }
+    .error { color: #ff9cb5; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    .sky-screen { display: none; }
-    .counter { opacity: 0.9; margin: 6px 0 14px; font-size: 1rem; }
-
-    .heart-stage {
-      position: relative;
-      width: 310px;
-      height: 270px;
-      margin: 0 auto 16px;
+    /* شاشة القلوب */
+    #skyScreen { display: none; position: relative; z-index: 2; width: 100%; max-width: 680px; text-align: center; }
+    .sky-title { font-size: 22px; margin-bottom: 6px; color: #ffe6ef; }
+    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 22px; }
+    .hearts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
     }
-    svg.lines {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+    @media (max-width: 480px) {
+      .hearts-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
     }
     .heart-btn {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: transparent;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      font-size: 1.7rem;
-      filter: grayscale(1) brightness(0.65);
-      transition: transform 0.25s ease, filter 0.25s ease;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 18px 8px;
+      cursor: pointer;
+      transition: all .25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
     }
-    .heart-btn.lit {
-      filter: none;
-      transform: translate(-50%, -50%) scale(1.18);
-      text-shadow: 0 0 16px rgba(255, 77, 121, 0.95);
+    .heart-btn .icon {
+      font-size: 34px;
+      filter: grayscale(1) opacity(0.55);
+      transition: all .3s ease;
     }
+    .heart-btn.active {
+      background: rgba(255, 77, 136, 0.2);
+      border-color: rgba(255, 105, 150, 0.65);
+      box-shadow: 0 0 22px rgba(255, 77, 136, 0.45);
+    }
+    .heart-btn.active .icon {
+      filter: grayscale(0) drop-shadow(0 0 12px rgba(255, 77, 136, 0.9));
+      transform: scale(1.12);
+    }
+    .heart-btn span.num { font-size: 13px; color: #e2d8ff; }
 
     .message-box {
-      min-height: 78px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px;
+      padding: 22px 18px;
+      min-height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.12rem;
-      line-height: 1.7;
-      padding: 10px;
-      color: #ffe8ef;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
     }
-    .finale {
-      display: none;
-      margin-top: 10px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .finale-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; color: #ff85a2; }
-    .choices { display: flex; gap: 10px; margin-top: 12px; }
-    .choices button { flex: 1; background: #ff7597; }
-    .final-wish { margin-top: 14px; font-size: 1.25rem; font-weight: 700; color: #ffd6e0; display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- شاشة الباسورد -->
-    <div id="lockScreen">
-      <h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
-      <div class="moon">🌙</div>
-      <input id="passInput" type="password" inputmode="numeric" placeholder="الباسورد" />
-      <button onclick="unlock()">افتح السما</button>
-      <div class="error" id="errorMsg"></div>
-    </div>
+  <div class="stars"></div>
 
-    <!-- شاشة القلوب -->
-    <div id="skyScreen" class="sky-screen">
-      <h1>نوّر قلوبنا</h1>
-      <div class="counter" id="counter">0 من 10</div>
+  <!-- شاشة الباسورد -->
+  <div class="card" id="loginScreen">
+    <div class="moon">🌙</div>
+    <h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
+    <input type="password" id="passwordInput" placeholder="الباسورد" />
+    <button class="main-btn" onclick="checkPassword()">افتح السما</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
 
-      <div class="heart-stage" id="heartStage">
-        <svg class="lines" viewBox="0 0 310 270">
-          <polyline id="heartOutline" fill="rgba(255, 77, 121, 0.14)" stroke="#ff7597" stroke-width="2.5" stroke-linejoin="round" points="" />
-        </svg>
-      </div>
+  <!-- شاشة القلوب -->
+  <div id="skyScreen">
+    <h2 class="sky-title">12 قلب… كل قلب جواه رسالة ليكي يا ميرو ❤️</h2>
+    <p class="sky-sub">اضغطي على كل قلب عشان ينور ويظهر كلامه (<span id="counter">0</span>/12)</p>
 
-      <div class="message-box" id="messageBox">دوس على أي قلب</div>
+    <div class="hearts-grid" id="heartsGrid"></div>
 
-      <div class="finale" id="finaleBox">
-        <div class="finale-title">من بين كل القلوب، اخترتك إنت ❤️</div>
-        <div>سنة 2027 لينا سوا؟</div>
-        <div class="choices">
-          <button onclick="confirmYear()">أكيد</button>
-          <button onclick="confirmYear()">طبعًا</button>
-        </div>
-        <div class="final-wish" id="finalWish">كل سنة وإحنا سوا ❤️</div>
-      </div>
+    <div class="message-box" id="messageBox">
+      اضغطي على أول قلب يا حبيبتي عشان تبدأي 🌙❤️
     </div>
   </div>
 
   <script>
-    const PASSCODE = "2027"; // غيّر الباسورد من هنا
+    const PASSWORD = "2027";
 
-    const heartsData = [
-      { x: 155, y: 82,  msg: "أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقى يومي كله" },
-      { x: 205, y: 48,  msg: "ضحكتك بتصلّح أي يوم وحش" },
-      { x: 258, y: 66,  msg: "بحب إنك فاكر تفاصيلِي الصغيرة" },
-      { x: 282, y: 120, msg: "حتى سكوتنا سوا حلو" },
-      { x: 250, y: 175, msg: "إنت أول حد عايز أحكيله" },
-      { x: 202, y: 215, msg: "معاك بحس إني في بيتي" },
-      { x: 155, y: 246, msg: "خناقاتنا بتخلص، وإحنا لأ" },
-      { x: 108, y: 215, msg: "لسه بفرح لما اسمك يظهر على موبايلي" },
-      { x: 60,  y: 175, msg: "عايز أعمل معاك ذكريات أكتر" },
-      { x: 28,  y: 120, msg: "ولو الزمن رجع، هختارك تاني" }
+    const messages = [
+      "مع بداية سنة جديدة، عايزك تعرفي إن أجمل حاجة حصلت في عمري مش سنة عدّت ولا سنة جاية، أجمل حاجة هي إنك بقيتي جزء من حياتي.",
+      "لو كان ليا أمنية واحدة أبدأ بيها السنة الجديدة، فهي إن كل السنين الجاية تكون إنتِ فيها، بنفس قربك ونفس حبك ونفس تفاصيلك الجميلة.",
+      "أنا مش مستني سنة جديدة عشان أحبك أكتر، أنا بس مستني أيام جديدة تثبت لي إن قلبي لسه عنده حب أكبر ليكي.",
+      "كل سنة وإنتِ الحكاية الحلوة اللي مش عايز أوصل لنهايتها، والصدفة اللي لو رجع بيا الزمن ألف مرة هاختارها في كل مرة.",
+      "أتمنى السنة دي تكون بداية لكل حاجة حلمنا بيها، وأتمنى أشوف أحلامك بتتحقق وأكون أول شخص يفرح بيكي ومن قلبه.",
+      "عايز السنين الجاية تعدّي وإحنا مع بعض، نكبر في العمر، وتكبر معانا حكايتنا، ويفضل الحب بينا أجمل من أول يوم.",
+      "وجودك في حياتي خلاني أفهم إن السعادة مش مرتبطة بمكان ولا بوقت، السعادة ممكن تكون إنسان واحد، وأنا لقيت سعادتي فيكي.",
+      "مش مهم السنة الجديدة تجيب لينا إيه، المهم إنها ما تاخدش مننا إحساسنا ببعض، ولا تبعدنا عن أحلام رسمناها سوا.",
+      "يا ميرو ، إنتِ مش مجرد أجمل حاجة حصلت في سنة من السنين، إنتِ الأمنية اللي بتمنى تفضل معايا في كل السنين.",
+      "نفسي السنة دي تكون آخر سنة نحتفل فيها وإحنا بنتمنى القرب، وتكون بداية سنين نحتفل فيها وإحنا تحت سقف بيت واحد.",
+      "لو سألتيني إيه أكتر حاجة نفسي أحافظ عليها في السنة الجديدة، هقولك من غير تفكير: قلبك، ضحكتك، ووجودك في حياتي.",
+      "وفي آخر كلامي، عايز أقولك إن السنة ممكن تتغير، والأرقام ممكن تتبدل، والأيام ممكن تاخدنا في طرق مختلفة، لكن أمنيتي تفضل واحدة: إن آخر السنة نكون مع بعض، وأول السنة نكون مع بعض، وكل العمر نكون لبعض والسنه دي نكون في بيتنا يا مرتي 😘😘"
     ];
 
-    const outlinePoints = [
-      ...heartsData.map(h => `${h.x},${h.y}`),
-      "52,66",
-      "105,48",
-      "155,82"
-    ];
-
-    const litSet = new Set();
-
-    function unlock() {
-      const val = document.getElementById("passInput").value.trim();
-      const err = document.getElementById("errorMsg");
-      if (val === PASSCODE) {
-        document.getElementById("lockScreen").style.display = "none";
+    function checkPassword() {
+      const val = document.getElementById("passwordInput").value.trim();
+      if (val === PASSWORD) {
+        document.getElementById("loginScreen").style.display = "none";
         document.getElementById("skyScreen").style.display = "block";
-        renderHearts();
       } else {
-        err.textContent = "الباسورد غلط، جرّب تاني";
+        document.getElementById("errorMsg").textContent = "الباسورد غلط يا قمر، جربي تاني ❤️";
       }
     }
 
-    function renderHearts() {
-      const stage = document.getElementById("heartStage");
-      heartsData.forEach((h, i) => {
-        const btn = document.createElement("button");
-        btn.className = "heart-btn";
-        btn.textContent = "❤️";
-        btn.style.left = h.x + "px";
-        btn.style.top = h.y + "px";
-        btn.onclick = () => toggleHeart(i, btn);
-        stage.appendChild(btn);
-      });
-    }
+    document.getElementById("passwordInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPassword();
+    });
 
-    function toggleHeart(index, btn) {
-      btn.classList.add("lit");
-      litSet.add(index);
-      document.getElementById("counter").textContent = `${litSet.size} من ${heartsData.length}`;
-      document.getElementById("messageBox").textContent = heartsData[index].msg;
+    const grid = document.getElementById("heartsGrid");
+    const messageBox = document.getElementById("messageBox");
+    const counterEl = document.getElementById("counter");
+    const opened = new Set();
 
-      if (litSet.size === heartsData.length) {
-        document.getElementById("heartOutline").setAttribute("points", outlinePoints.join(" "));
-        document.getElementById("finaleBox").style.display = "block";
-      }
-    }
-
-    function confirmYear() {
-      document.getElementById("finalWish").style.display = "block";
-    }
+    messages.forEach((msg, index) => {
+      const btn = document.createElement("button");
+      btn.className = "heart-btn";
+      btn.innerHTML = `<span class="icon">❤️</span><span class="num">${index + 1}</span>`;
+      btn.onclick = () => {
+        btn.classList.add("active");
+        opened.add(index);
+        counterEl.textContent = opened.size;
+        messageBox.textContent = msg;
+      };
+      grid.appendChild(btn);
+    });
   </script>
 </body>
 </html>
