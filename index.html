@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #241347 0%, #0d0821 58%, #050311 100%);
+      background: radial-gradient(circle at 50% 18%, #241347 0%, #0d0821 58%, #050311 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -68,21 +68,39 @@
     }
     .error { color: #ff9cb5; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    #skyScreen { display: none; position: relative; z-index: 2; width: 100%; max-width: 520px; text-align: center; }
+    #skyScreen { display: none; position: relative; z-index: 2; width: 100%; max-width: 500px; text-align: center; }
     .sky-title { font-size: 22px; margin-bottom: 6px; color: #ffe6ef; }
-    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 14px; }
+    .sky-sub { font-size: 14px; color: #d5c7f7; margin-bottom: 12px; }
 
     .hearts-cluster {
       position: relative;
       width: 100%;
-      height: 310px;
-      margin: 0 auto 14px;
+      height: 330px;
+      margin: 0 auto 12px;
     }
+
+    .center-name {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff0f6;
+      text-shadow:
+        0 0 14px rgba(255, 95, 141, 0.9),
+        0 0 28px rgba(255, 51, 102, 0.65);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
     .heart-btn {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 54px;
-      height: 50px;
+      width: 48px;
+      height: 44px;
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
@@ -93,19 +111,20 @@
       justify-content: center;
       outline: none;
       -webkit-tap-highlight-color: transparent;
-      transition: transform .22s ease;
+      transition: transform .2s ease;
+      z-index: 2;
     }
-    .heart-btn:hover { transform: translate(-50%, -50%) scale(1.12); }
+    .heart-btn:hover { transform: translate(-50%, -50%) scale(1.15); }
     .heart-btn svg {
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 0 10px rgba(255, 110, 160, 0.45));
+      filter: drop-shadow(0 0 9px rgba(255, 110, 160, 0.45));
       transition: filter .25s ease;
     }
     .heart-btn svg path {
       fill: rgba(255, 140, 175, 0.42);
-      stroke: rgba(255, 210, 226, 0.85);
+      stroke: rgba(255, 215, 230, 0.88);
       stroke-width: 2;
       transition: fill .25s ease, stroke .25s ease;
     }
@@ -114,11 +133,11 @@
     .heart-btn .num {
       position: relative;
       z-index: 2;
-      margin-top: -4px;
-      font-size: 13px;
+      margin-top: -3px;
+      font-size: 12px;
       font-weight: 700;
       color: #fff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.65);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
       pointer-events: none;
     }
     .message-box {
@@ -160,7 +179,10 @@
       </defs>
     </svg>
 
-    <div class="hearts-cluster" id="heartsCluster"></div>
+    <div class="hearts-cluster" id="heartsCluster">
+      <div class="center-name">ميرو</div>
+    </div>
+
     <div class="message-box" id="messageBox">اضغطي على أول قلب يا حبيبتي عشان تبدأي 🌙❤️</div>
   </div>
 
@@ -181,26 +203,26 @@
       "وفي آخر كلامي، عايز أقولك إن السنة ممكن تتغير، والأرقام ممكن تتبدل، والأيام ممكن تاخدنا في طرق مختلفة، لكن أمنيتي تفضل واحدة: إن آخر السنة نكون مع بعض، وأول السنة نكون مع بعض، وكل العمر نكون لبعض والسنه دي نكون في بيتنا يا حبي 😘😘"
     ];
 
-    // إحداثيات قلب متماسك (1 إلى 12 بدون تكرار)
-    const layout = [
-      { x: 22, y: 38 }, // 1
-      { x: 31, y: 21 }, // 2
-      { x: 42, y: 29 }, // 3
-      { x: 58, y: 29 }, // 4
-      { x: 69, y: 21 }, // 5
-      { x: 78, y: 38 }, // 6
-      { x: 26, y: 56 }, // 7
-      { x: 74, y: 56 }, // 8
-      { x: 34, y: 72 }, // 9
-      { x: 66, y: 72 }, // 10
-      { x: 43, y: 84 }, // 11
-      { x: 57, y: 84 }  // 12 (أو خلي 12 في القاع ووزعهم حسب ذوقك)
-    ];
-    // تعديل بسيط ليكون 12 في أسفل القمة بالضبط
-    layout[10] = { x: 41, y: 83 };
-    layout[11] = { x: 50, y: 94 };
-    layout[9]  = { x: 66, y: 73 };
-    layout[8]  = { x: 34, y: 73 };
+    // توزيع متماثل بدقة على منحنى قلب (1 إلى 12 بدون تكرار)
+    const layout = (() => {
+      const pts = [];
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        // نبدأ من الفجوة العلوية وندور مع عقارب الساعة
+        const t = (i / count) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(
+          13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t)
+        );
+        const x = 50 + hx * 2.45;
+        const y = 51 + hy * 2.45;
+        pts.push({ x, y });
+      }
+      return pts;
+    })();
 
     function checkPassword() {
       const val = document.getElementById("passwordInput").value.trim();
